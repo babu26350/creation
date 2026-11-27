@@ -1,1 +1,320 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>राहु महादशा ज्योतिषीय विश्लेषण (2028 - 2046)</title>
+    <style>
+        :root {
+            --bg-dark: #12151c;
+            --card-bg: #1b202b;
+            --sky-accent: #38bdf8;
+            --sky-soft: #0ea5e9;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border-color: #2d3545;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --success: #10b981;
+        }
 
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.65;
+            padding: 15px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1e293b, #0f172a);
+            border: 1px solid var(--sky-accent);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        header h1 {
+            color: var(--sky-accent);
+            font-size: 1.7rem;
+            margin-bottom: 8px;
+        }
+
+        .birth-info {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            margin-top: 10px;
+        }
+
+        .birth-info span {
+            background: rgba(56, 189, 248, 0.1);
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            padding: 4px 12px;
+            border-radius: 20px;
+            color: var(--text-main);
+        }
+
+        .image-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        .img-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 12px;
+            text-align: center;
+        }
+
+        .img-card h3 {
+            color: var(--sky-accent);
+            font-size: 1rem;
+            margin-bottom: 10px;
+        }
+
+        .img-card img {
+            max-width: 100%;
+            max-height: 450px;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+            object-fit: contain;
+        }
+
+        .section-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .section-title {
+            color: var(--sky-accent);
+            font-size: 1.3rem;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 8px;
+            margin-bottom: 15px;
+        }
+
+        .pillars-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 15px;
+        }
+
+        .pillar-box {
+            background: #151922;
+            border-left: 4px solid var(--sky-accent);
+            padding: 15px;
+            border-radius: 6px;
+        }
+
+        .pillar-box.warn {
+            border-left-color: var(--warning);
+        }
+
+        .pillar-box.alert {
+            border-left-color: var(--danger);
+        }
+
+        .pillar-box h4 {
+            color: var(--sky-accent);
+            margin-bottom: 8px;
+            font-size: 1.08rem;
+        }
+
+        .pillar-box.warn h4 {
+            color: var(--warning);
+        }
+
+        .pillar-box.alert h4 {
+            color: var(--danger);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            font-size: 0.92rem;
+        }
+
+        th, td {
+            border: 1px solid var(--border-color);
+            padding: 10px 12px;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        th {
+            background-color: #0f172a;
+            color: var(--sky-accent);
+            font-weight: 600;
+        }
+
+        tr:nth-child(even) {
+            background-color: #161b24;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        .badge-high { background: rgba(239, 68, 68, 0.2); color: #fca5a5; border: 1px solid #ef4444; }
+        .badge-med { background: rgba(245, 158, 11, 0.2); color: #fcd34d; border: 1px solid #f59e0b; }
+        .badge-ok { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; border: 1px solid #10b981; }
+
+        .highlight-box {
+            background: rgba(56, 189, 248, 0.08);
+            border: 1px solid var(--sky-soft);
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 15px;
+        }
+
+        footer {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            padding: 15px 0;
+        }
+
+        @media (max-width: 600px) {
+            th, td { padding: 8px; font-size: 0.84rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>राहु महादशा: संपूर्ण राजनीतिक एवं जीवन विश्लेषण</h1>
+        <p style="color: var(--text-muted);">विंशोत्तरी दशा एवं लग्न कुंडली आधारित स्पष्ट फलकथन</p>
+        <div class="birth-info">
+            <span><strong>जन्म तिथि:</strong> 17 सितंबर 1950</span>
+            <span><strong>समय:</strong> सुबह 11:00 बजे</span>
+            <span><strong>लग्न:</strong> वृश्चिक (01°14')</span>
+            <span><strong>राशि:</strong> वृश्चिक (अनुराधा नक्षत्र)</span>
+            <span><strong>राहु महादशा:</strong> 28 नवंबर 2028 – 28 नवंबर 2046</span>
+        </div>
+    </header>
+
+    <!-- दोनों कुंडली छवियाँ -->
+    <div class="image-grid">
+        <div class="img-card">
+            <h3>1. लग्न कुंडली एवं ग्रह स्पष्ट</h3>
+            <!-- अपनी पहली इमेज फाइल का नाम यहाँ रखें -->
+            <img src="lagna.jpg" alt="लग्न कुंडली">
+        </div>
+        <div class="img-card">
+            <h3>2. विंशोत्तरी महादशा तालिका</h3>
+            <!-- अपनी दूसरी इमेज फाइल का नाम यहाँ रखें -->
+            <img src="antra1.jpg" alt="विंशोत्तरी दशा">
+        </div>
+    </div>
+
+    <!-- मुख्य प्रश्नों पर क्लियर-कट संभावनाएं -->
+    <div class="section-card">
+        <h2 class="section-title">राहु महादशा (2028–2046): 5 मुख्य बिंदुओं पर स्पष्ट संभावनाएं</h2>
+        <div class="pillars-grid">
+            
+            <div class="pillar-box alert">
+                <h4>1. विश्वसनीयता: क्या लोगों का भरोसा खो सकते हैं?</h4>
+                <p><strong>स्पष्ट संभावना: हाँ, गंभीर जोखिम रहेगा।</strong></p>
+                <p>पंचम भाव (जनता का समर्थन और बुद्धि) में वक्री राहु (05° मीन) तथा पंचमेश बृहस्पति (06° कुंभ, वक्री) के बीच <strong>2-12 (द्विर्द्वादश)</strong> का संबंध बन रहा है। राहु के प्रभाव से कथनी और करनी में अंतर दिखना, अधूरे वादे, या गलत सलाहकारों पर भरोसा करने के कारण समर्थकों व जनता में भ्रम और अविश्वास पैदा होने की प्रबल आशंका रहेगी।</p>
+            </div>
+
+            <div class="pillar-box warn">
+                <h4>2. सामाजिक प्रतिष्ठा और छवि</h4>
+                <p><strong>स्पष्ट संभावना: उतार-चढ़ाव और विवादों से छवि को चुनौती।</strong></p>
+                <p>दशम भाव (पद व प्रतिष्ठा) में शुक्र (15° सिंह) हैं, जो शुरुआती आकर्षण और संवाद बनाए रखेंगे। परंतु 11वें भाव में सूर्य (00°), केतु (05°) और अस्त-वक्री बुध (00°) की युति तथा राहु की दशा के कारण बड़े मंचों या संगठन में गुटबाजी, आरोप-प्रत्यारोप और प्रतिष्ठा पर आंच आने की स्थितियाँ बार-बार बनेंगी।</p>
+            </div>
+
+            <div class="pillar-box alert">
+                <h4>3. निर्णय क्षमता (Decision Making)</h4>
+                <p><strong>स्पष्ट संभावना: भ्रम, जल्दबाजी और अति-आत्मविश्वास से नुकसान।</strong></p>
+                <p>बुद्धि स्थान (5th House) में वक्री राहु और वक्री गुरु के कारण निर्णय लेने में अस्पष्टता या गलत आकलन हो सकता है। भावनाओं या किसी के बहकावे में आकर लिए गए राजनीतिक या आर्थिक फैसले बाद में पलटने पड़ सकते हैं।</p>
+            </div>
+
+            <div class="pillar-box warn">
+                <h4>4. राजनीति में बने रहने की संभावना</h4>
+                <p><strong>स्पष्ट संभावना: सक्रिय पद की तुलना में 'पर्दे के पीछे' या मार्गदर्शक भूमिका बेहतर।</strong></p>
+                <p>2028 में आयु 78 वर्ष पूर्ण हो चुकी होगी। राहु की दशा में चुनावी या प्रत्यक्ष सत्ता की राजनीति में बने रहना अत्यधिक संघर्षपूर्ण और थकाऊ रहेगा। 2028 से 2033 के बीच सक्रिय राजनीति से किनारे होने या पद छोड़ने का दबाव बन सकता है। केवल सलाहकार या रणनीतिक भूमिका में ही टिक पाना संभव होगा।</p>
+            </div>
+
+            <div class="pillar-box alert">
+                <h4>5. स्वास्थ्य की स्थिति</h4>
+                <p><strong>स्पष्ट संभावना: विशेष सावधानी आवश्यक (आयु एवं ग्रह स्थिति के कारण)।</strong></p>
+                <p>वृश्चिक लग्न में 00° वक्री मंगल व चंद्रमा (8°), तथा पंचम भाव में राहु होने से पेट/पाचन विकार, रक्तचाप (BP), हृदय संबंधी संवेदनशीलता, अनिद्रा और मानसिक तनाव बढ़ सकता है। 6ठे, 8वें और 12वें भाव से जुड़ी अंतर्दशाओं में स्वास्थ्य के प्रति लापरवाही भारी पड़ सकती है।</p>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- तारीख सहित अंतर्दशा प्रेडिक्शन टेबल -->
+    <div class="section-card">
+        <h2 class="section-title">दिनांक सहित राहु महादशा की अंतर्दशाएं (28-11-2028 से 28-11-2046)</h2>
+        <p style="color: var(--text-muted); margin-bottom: 12px;">
+            नोट: कुंडली में राहु (मीन राशि, 5वाँ भाव) से गिनने पर <strong>6ठा भाव (सिंह/शुक्र)</strong>, <strong>8वाँ भाव (तुला)</strong> और <strong>12वाँ भाव (कुंभ/गुरु)</strong> बनते हैं; जबकि लग्न (वृश्चिक) से <strong>6ठा (मंगल)</strong>, <strong>8वाँ (बुध)</strong> और <strong>12वाँ (शुक्र)</strong> भाव होते हैं। नीचे सभी अंतर्दशाओं का सटीक समय व प्रभाव दिया गया है:
+        </p>
+
+        <div style="overflow-x:auto;">
+            <table>
+                <thead>
+                    <tr>
+                        <th>अंतर्दशा ग्रह</th>
+                        <th>प्रारंभ तिथि</th>
+                        <th>समाप्ति तिथि</th>
+                        <th>भाव संबंध (लग्न / राहु से)</th>
+                        <th>राजनीति, प्रतिष्ठा, भरोसा व स्वास्थ्य का माहौल</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>राहु – राहु</strong><br><span class="badge badge-med">संधि काल</span></td>
+                        <td>28-11-2028</td>
+                        <td>10-08-2031</td>
+                        <td>लग्न से 5वाँ / राहु से 1ला</td>
+                        <td>नई राजनीतिक महत्वाकांक्षा और बड़े बदलाव। शुरुआती जोश रहेगा, लेकिन गलत रणनीति से पुराने सहयोगियों से मतभेद और छवि को लेकर भ्रम शुरू होगा।</td>
+                    </tr>
+                    
+                   
+                </tbody>
+            </table>
+        </div>
+
+        <div class="highlight-box">
+            <strong>मुख्य निष्कर्ष (निचोड़):</strong><br>
+            28 नवंबर 2028 से शुरू होने वाली राहु की महादशा में <strong>2031 से 2034 (राहु-गुरु)</strong> और <strong>2036 से 2043 (राहु-बुध व राहु-शुक्र)</strong> के कालखंड सबसे अधिक निर्णायक रहेंगे। चूँकि पंचमेश गुरु और राहु <strong>2-12</strong> स्थिति में वक्री हैं, इसलिए इस दशा में <strong>राजनीतिक विश्वसनीयता (जनता का भरोसा) बनाए रखना सबसे बड़ी चुनौती</strong> होगी। पारदर्शिता रखने, बड़े वादों से बचने और स्वास्थ्य को प्राथमिकता देने से ही प्रतिष्ठा की रक्षा संभव है।
+        </div>
+    </div>
+
+    <footer>
+        नोट: यह विश्लेषण उपलब्ध लग्न कुंडली एवं विंशोत्तरी दशा गणना पर आधारित है। 
+</div>
+
+</body>
+  </html>
+  
